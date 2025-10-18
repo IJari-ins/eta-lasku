@@ -1,0 +1,174 @@
+:root {
+    --bg-color: #f4f4f9;
+    --container-bg-color: #fff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --header-color: #0056b3;
+    --text-color: #333;
+    --secondary-text-color: #666;
+    --input-bg-color: #fff;
+    --input-text-color: #212529;
+    --input-border-color: #ccc;
+    --accent-color: #007bff;
+    --accent-hover-color: #0056b3;
+    --focus-shadow-color: rgba(0, 123, 255, 0.25);
+    --output-bg-color: #eaf5ff;
+    --error-color: #dc3545;
+    --error-shadow-color: rgba(220, 53, 69, 0.25);
+    --output-text-color: #0056b3;
+    --output-border-color: #b8d8f5;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --container-bg-color: #1e1e1e;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --header-color: #66b2ff;
+    --text-color: #e0e0e0;
+    --secondary-text-color: #a0a0a0;
+    --input-bg-color: #2c2c2c;
+    --input-text-color: #e0e0e0;
+    --input-border-color: #444;
+    --accent-hover-color: #3395ff;
+    --output-bg-color: #2a3a4a;
+    --output-text-color: #90cfff;
+    --error-color: #f87171;
+    --error-shadow-color: rgba(248, 113, 113, 0.25);
+    --output-border-color: #3a5a7a;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column; /* Asetetaan elementit allekkain */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 15px 0; /* Lisätään marginaali ylös ja alas */
+    padding: 15px;
+    box-sizing: border-box;
+    transition: background-color 0.3s;
+}
+
+.calculator-container {
+    background-color: var(--container-bg-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+/* Lisätään tilaa kahden laskurin väliin */
+.consumption-helper {
+    margin-top: 25px;
+}
+
+h1 {
+    color: var(--header-color);
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.6em;
+}
+
+h2 {
+    font-size: 1.6em;
+}
+
+.input-group, .result-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.9em;
+}
+
+input[type="number"], input[type="time"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: var(--input-bg-color);
+    color: var(--input-text-color);
+}
+
+input[type="number"]:focus, input[type="time"]:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--focus-shadow-color);
+    outline: none;
+}
+
+/* Tyyli virheellisille syöttökentille */
+input.invalid {
+    border-color: var(--error-color);
+}
+
+input.invalid:focus {
+    box-shadow: 0 0 0 3px var(--error-shadow-color);
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 500;
+    width: 100%;
+    transition: background-color 0.3s;
+    margin-top: 10px; /* Lisätään väli napin yläpuolelle */
+}
+
+button:hover {
+    background-color: var(--accent-hover-color);
+}
+
+output {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    background-color: var(--output-bg-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--output-text-color);
+    text-align: center;
+    border: 1px solid var(--output-border-color);
+}
+
+.instructions {
+    font-size: 0.9em;
+    color: var(--secondary-text-color);
+    margin-top: -15px;
+}
+
+/* Varmistetaan, että apulaskurin tulokset eivät ole liian tiiviisti */
+.consumption-helper output + output {
+    margin-top: 8px;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: auto;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    margin-top: 0;
+    border: 1px solid var(--input-border-color);
+    background-color: var(--container-bg-color);
+    color: var(--text-color);
+}
